@@ -498,6 +498,7 @@ When working in this project, keep in mind:
 - [ ] Implements function minimalism (no unnecessary named functions)
 - [ ] No pass-through wrapper functions in lib / utils / hooks (body only forwards to another function) — call the generic helper directly
 - [ ] Navigation uses `Link`, never `onClick` + `router.push`
+- [ ] Ticket delivery checks done: each answered Q&A item traced to code + test, flag entry points reach the new page, design placeholders re-fetched — see `25-ticket-delivery-checks.md`
 - [ ] Proper error handling (`BaseToast.show` + throw in API clients)
 - [ ] Loading/empty states expressed via props (no mount/unmount branching); empty sections keep their
       header and render a visible empty state — never `data.length > 0 ? … : null`

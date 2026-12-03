@@ -110,6 +110,9 @@ OpenSpec is stack-agnostic. Make its artifacts speak this codebase's language:
   spec: `ai/templates/requirement-summary-template.md`).
 - **`tasks.md` phases align with `fe-coding`**: Foundation (models + `apiClient[Domain]`) → Core UI
   (`Base*` primitives) → Screens → Integration. Each task traces to an acceptance scenario.
+- **Q&A trace and entry points.** Every answered Q&A item becomes a scenario with a task and a test; a task
+  marked N/A quotes the decision it relies on. A flag-gated screen gets a task per entry point (menu, Back,
+  redirects, deep links) that must reach it with the flag on (`ai/shared-fe/25-ticket-delivery-checks.md`).
 - **Unify the change id with the ticket tracker.** When work comes from a ticket, name the change after
   it: `/opsx:propose tlm-1234-<slug>`. This replaces `ticket-workflow`'s ad-hoc plan file — the OpenSpec
   change **is** the plan. (Config `tlm.tickets.planDir` becomes moot once spec-driven is on.)

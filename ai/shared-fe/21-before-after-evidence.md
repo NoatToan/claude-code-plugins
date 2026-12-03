@@ -65,9 +65,12 @@ Each of these cost a re-run on a real ticket:
 - **"Before" shows what users reach today.** When the new page does not exist on the before build, a bare NOT FOUND
   proves nothing; screenshot the screen the menu leads to and say so in the `Before:` caption.
 - **One saved session per running spec.** Two runs sharing one saved login rotate the refresh token and log each other
-  out mid-run; never run two specs in parallel on the same auth file.
+  out mid-run; never run two specs in parallel on the same auth file (two parallel runs on one session once produced
+  18 false failures). Run them one after the other, or give each its own login.
 - **Seeded "live" states expire.** A local seed that makes a record look online or recent goes stale when a cache reads
   it once at start; refresh the seed and restart that service right before the run, and note this in the spec header.
+- **Screenshot before you assert.** Take the case's screenshot first, then run the assertions: a failing assertion ends
+  the test, and on the before side that failure is the very evidence the image has to show.
 
 ## Evidence that is not on screen
 

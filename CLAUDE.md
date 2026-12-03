@@ -246,6 +246,12 @@ Declared in `hooks/hooks.json`, invoked via `${CLAUDE_PLUGIN_ROOT}`:
   edited and no typecheck/lint/test/build command ran *after* the last edit, it returns
   `{"decision":"block"}` with the project's own commands. Blocks once per stop (`stop_hook_active` lets the
   retry through). Opt-out: `tlm.quality.verifyGate=false` or `TLM_VERIFY_GATE=0`.
+- **PreToolUse (Bash) + Stop → `ticket-checklist.mjs`** — advisory, never blocks: prints the ticket delivery
+  checklist (`ai/shared-fe/25-ticket-delivery-checks.md`, ≤ 12 lines) as `additionalContext` on `git push`
+  (once per HEAD), on the first `git commit` of a branch per session, and on Stop when the repo has
+  uncommitted source files (once per file set). Stamps under `$TMPDIR/tlm-ticket-checklist/` are claimed with
+  an exclusive create and shared with tlm-claude-plugins' Telemax twin, which wins (this one waits 250 ms), so
+  both plugins together print one checklist. Opt-out: `TLM_TICKET_CHECKLIST=0`.
 - **SessionStart → `setup-check.mjs`** — reports incomplete `tlm` config so a workflow skill doesn't fail
   mid-task. **Silent** when there's no config at all (a plain coding repo) or when it's complete; only
   speaks when config exists *and* is incomplete. Also flags the security case where
@@ -312,6 +318,7 @@ touch /path/to/project/.claude/tlm-init.json && echo '{"cwd":"/path/to/project"}
 
 echo '{"tool_name":"Bash","tool_input":{"command":"git push --force origin main"}}' | node hooks/guard.mjs
 echo '{"cwd":"/path/to/project","transcript_path":"/path/to/session.jsonl"}' | node hooks/verify-gate.mjs
+echo '{"hook_event_name":"PreToolUse","session_id":"t","cwd":"'"$PWD"'","tool_name":"Bash","tool_input":{"command":"git push"}}' | node hooks/ticket-checklist.mjs
 
 # The whole unit suite (hooks + scripts + manifest lockstep):
 node --test "tests/unit/*.test.mjs"

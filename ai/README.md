@@ -30,7 +30,9 @@ ai/
 │   ├── 20-review-finding-classes.md    # every review finding is TECHNICAL, REQUIREMENT or RECORD
 │   ├── 21-before-after-evidence.md     # one composed artefact per case: design → before → after; one report page per ticket (modal viewer + zoom)
 │   ├── 22-client-feedback-rounds.md    # source first, questions first, verify at the real device size
-│   └── 23-time-zones.md                # times and "today" in the user's zone from one provider; API stays UTC
+│   ├── 23-time-zones.md                # times and "today" in the user's zone from one provider; API stays UTC
+│   ├── 24-stable-layout-and-render-scope.md # stable layout, wide-screen grids, small render scope
+│   └── 25-ticket-delivery-checks.md    # Q&A answers traced to code + test, decision owners, flag entry points, placeholders
 ├── shared-be/                   # Cross-stack backend rules (language/framework-agnostic)
 │   ├── README.md                # ★ index: house rules first, then the vendored ECC backend rules
 │   ├── 01-avoid-n-plus-1-queries.md

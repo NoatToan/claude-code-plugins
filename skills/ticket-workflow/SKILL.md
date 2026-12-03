@@ -82,6 +82,12 @@ discard their work.
 Research the codebase for the files and modules involved before writing the plan — the plan is only
 useful if it names real files.
 
+**Q&A trace.** When the ticket has answered questions (a QA round, PO/developer answers), the plan carries one
+row per answer: answer → the code that implements it → the test that proves it. A task marked N/A or out of
+scope quotes the decision text it relies on, word for word. Each decision is labelled PO/BA, developer, AI
+assumption or open; an AI assumption a customer would see goes to the ticket owner as a question
+(`ai/shared-fe/25-ticket-delivery-checks.md`).
+
 Write `<planDir>/<TICKET>.md`:
 
 ```markdown
@@ -145,7 +151,11 @@ the matching one; if it has none, offer `agent-setup` once.
    (`ai/shared-fe/20-review-finding-classes.md`): fix the technical ones, put requirement questions to the
    ticket's owner instead of guessing, update the stale record. Fix every Blocker / Must fix, or tell the
    user why one is a justified exception.
-3. **Before/after evidence** — a bug fix or visible change runs the plan's Verification cases through the
+3. **Delivery checks** (`ai/shared-fe/25-ticket-delivery-checks.md`; the `ticket-checklist` hook prints them at
+   push): every Q&A row traced to code + test; with a feature flag on, every entry point (menu, Back, redirects,
+   deep links) reaches the new page; design placeholders re-fetched; earlier ticket comments still true, a
+   reversed one corrected in the thread.
+4. **Before/after evidence** — a bug fix or visible change runs the plan's Verification cases through the
    `before-after-testing` skill: one composed image per case, attached in PHASE 6. No evidence → the
    ticket comment says why.
 

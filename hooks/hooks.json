@@ -32,6 +32,17 @@
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/abstract-guard.mjs"]
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/ticket-checklist.mjs"],
+            "timeout": 15
+          }
+        ]
       }
     ],
     "Stop": [
@@ -41,6 +52,12 @@
             "type": "command",
             "command": "node",
             "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/verify-gate.mjs"]
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/ticket-checklist.mjs"],
+            "timeout": 15
           }
         ]
       }
