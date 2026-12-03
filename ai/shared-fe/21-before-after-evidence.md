@@ -22,6 +22,25 @@ captioned, with the changed area marked. Never a folder of loose screenshots and
   column ("Boxed: Input · Suggestions"). A label painted above a box covered the field label and the typed value it
   pointed at. Zoom into every box before posting: labels, typed values and neighbouring rows must read clearly.
 
+## The report page: reviewed in one place, every image inspectable
+
+Composites are reviewed as **one report page per ticket**, not only as loose files on the tracker: a self-contained
+folder (`report.html` + `img/`) with the cases (id, title, the `Expected` / `Input` / `Before` / `After` / `Data`
+captions, a before and an after verdict), a results table with totals, the defects found and the open questions.
+
+- **Every image opens in a modal viewer** inside the page: previous / next across all images of the report (buttons
+  and ← →), a counter ("3 / 12"), Esc, ✕ or a backdrop click closes it. The case's title, verdicts and captions sit
+  beside the image (below it on a narrow screen), so the reviewer reads the claim while looking at the proof.
+- **Zoom is built in.** A magnifier lens follows the pointer (about 2.5×, wheel or + / − to change), a click toggles a
+  zoomed view that pans with the pointer, and touch gets pinch / drag. A composite scaled to a screen's width makes
+  a 12 px label unreadable; without zoom a reviewer cannot check the box is on the right element.
+- Keyboard and screen-reader usable (focus trapped in the dialog, visible focus, `aria-modal`, labelled buttons), works
+  at phone width and in light and dark theme, and needs no network (inline CSS and JS; web fonts optional).
+- **Look before posting, post after the go-ahead.** Open every image in the viewer and zoom into each box; post only
+  after the person who owns the work has seen the report and confirmed.
+
+The `before-after-testing` skill ships the generator: `skills/before-after-testing/report.mjs <report.json>`.
+
 ## Three columns, not two: design → before → after
 
 When the change has a design, the evidence has **three** columns, in that order. The design is not decoration: holding
@@ -31,6 +50,24 @@ put in front of a reviewer.
 
 Export the frame from the design tool itself, not a screenshot of someone's screen, and link the node so a reader can
 open it. When no frame covers a case, say so in that column: "no frame draws this" is information, an empty cell is not.
+
+## Capturing it so the image is true
+
+Each of these cost a re-run on a real ticket:
+
+- **Box the container of a small element** (a chip, an input's wrapper), not its text node: the outline is drawn inside
+  the box, and inside a small element it covers the very text it points at.
+- **A layout defect can pass a DOM-order assertion.** Columns in the right order said "pass" while one column had
+  collapsed to 0 px and its text was drawn over the next one. When a case is about layout, assert geometry as well
+  (widths, no overlap, the column's bounding box), and prove that assertion fails with the fix reverted.
+- **Pick the screenshot for what must be in frame:** full page for a long list, so the totals and summary rows show;
+  viewport for a fixed-position drawer or modal, which a full-page capture misplaces or crops.
+- **"Before" shows what users reach today.** When the new page does not exist on the before build, a bare NOT FOUND
+  proves nothing; screenshot the screen the menu leads to and say so in the `Before:` caption.
+- **One saved session per running spec.** Two runs sharing one saved login rotate the refresh token and log each other
+  out mid-run; never run two specs in parallel on the same auth file.
+- **Seeded "live" states expire.** A local seed that makes a record look online or recent goes stale when a cache reads
+  it once at start; refresh the seed and restart that service right before the run, and note this in the spec header.
 
 ## Evidence that is not on screen
 

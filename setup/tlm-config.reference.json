@@ -810,7 +810,7 @@
       "mcp": [],
       "config": [],
       "secrets": [],
-      "ifMissing": "Always runs. Uses the project's own e2e runner (never adds one); the composer needs only Node and renders the PNG with the project's Playwright, else writes the HTML only. Posting reuses the tracker the project already has configured."
+      "ifMissing": "Always runs. Uses the project's own e2e runner (never adds one); the composer needs only Node and renders the PNG with the project's Playwright, else writes the HTML only; the report page (report.mjs) needs only Node. Posting reuses the tracker the project already has configured."
     }
   },
 

@@ -118,7 +118,10 @@ config):
   one spec run against the current build (must fail on the issue) and the change (must pass), results
   classified (reproduced / does not reproduce / script error / not reachable here), then one composed image
   per case via `skills/before-after-testing/compose.mjs` (Node only: case JSON + `<shot>.box.json` sidecars →
-  self-contained HTML, rendered to PNG with the consuming project's own Playwright). Pulled in by
+  self-contained HTML, rendered to PNG with the consuming project's own Playwright), then one report page per
+  ticket via `skills/before-after-testing/report.mjs` (report JSON → `report.html` + `img/`: results table,
+  defects, questions, and a modal viewer with prev/next, captions beside the image and a zoom lens; unit test
+  `tests/unit/before-after-report.test.mjs`). Posted only after the user confirms. Pulled in by
   `fe-coding` STEP 1.7, `ticket-workflow` PHASE 5.5, `systematic-debugging`, `tdd`, `fe-reviewer` and the
   generated test-engineer / debugger agents. No `tlm` config.
 - `spec-driven` — drives **OpenSpec** (external `npx` CLI, needs Node ≥ 20.19) for spec-first work:
